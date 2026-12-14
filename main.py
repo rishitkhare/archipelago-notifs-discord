@@ -102,8 +102,10 @@ async def on_ready():
     print(f'We have logged in as {client.user}')
 
     # updates_channel = client.guilds[0].system_channel
-
-    archipelago_updates.start()
+    if not archipelago_updates.is_running():
+        archipelago_updates.start()
+    else:
+        print("avoiding rerunning continuous background task - already in progress.")
 
 @client.event
 async def on_message(message):
