@@ -57,8 +57,11 @@ def get_player_stats():
         values = [cell.text_content().strip() for cell in entry]
         new_entry = (dict(zip(columns, values)))
 
+        # ignore invalid values when calculating the most recent LastActivity.
+        if not new_entry['LastActivity'] or new_entry['LastActivity'] == 'None':
+            continue
+
         if (activity_min == -1.0):
-            print(new_entry)
             activity_min = float(new_entry['LastActivity'])
         else:
             activity_min = min(activity_min, float(new_entry['LastActivity']))
