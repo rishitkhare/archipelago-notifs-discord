@@ -42,7 +42,7 @@ async def parse_stats_msg(message, args, argsLen):
                 else:
                     player_stats = statsTable[playerName]
                     last_activity = format_hours_minutes(player_stats['LastActivity'])
-                    msg_content = f"# ***{playerName}'s Stats***\n**Game: **{player_stats['Game']}\n**Status: **{player_stats['Status']}\n**Checks complete: **{player_stats['Checks']}\n**Percent Complete: **{player_stats['&percnt;']}\n**Last Activity: **{last_activity}"
+                    msg_content = f"# ***{playerName}'s Stats***\n**Game: **{player_stats['Game']}\n**Status: **{player_stats['Status']}\n**Checks complete: **{player_stats['Checks']}\n**Percent Complete: **{player_stats['%']}\n**Last Activity: **{last_activity}"
                     await send_stats_msg(msg_content, message.channel)
  
             case _:
