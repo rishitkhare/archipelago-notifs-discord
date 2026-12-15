@@ -39,7 +39,7 @@ RUN --mount=type=cache,target=/root/.cache/pip \
     python -m pip install -r requirements.txt
 
 # give the non-privileged user permission to modify the data folder
-RUN chown -R "${UID}:${UID}" /app/data
+RUN mkdir /app/data -p && chown -R "${UID}:${UID}" /app/data
 
 # Switch to the non-privileged user to run the application.
 USER appuser
