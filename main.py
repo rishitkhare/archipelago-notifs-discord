@@ -128,6 +128,9 @@ async def on_message(message):
                 elif args[1].lower() == "stats":
                     print("stats msg")
                     await parse_stats_msg(message, args, argsLen)
+                else:
+                    print("help msg")
+                    await send_usage_help_msg(message.channel)
             else:
                 print("help msg")
                 await send_usage_help_msg(message.channel)

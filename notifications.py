@@ -28,8 +28,6 @@ def load_notifs_from_file():
         current_notifications = []
 
 def save_notifs_to_file():
-    print(os.path.abspath(filename)) # debugging docker bind mount correctness (delete later)
-    
     file = open(filename, 'w+')
     json.dump(current_notifications, file, indent=4)
 
