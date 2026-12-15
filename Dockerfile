@@ -45,4 +45,6 @@ USER appuser
 COPY . .
 
 # Run the application.
-CMD python3 main.py
+ENV PYTHONPATH=/app
+WORKDIR /app/data
+CMD ["python3", "/app/main.py"]
