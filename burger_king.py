@@ -44,8 +44,8 @@ def load_patrons_from_bk():
         current_burger_king_patrons = []
 
 def save_patrons_to_bk():
-    file = open(bkfilename, 'w+')
-    json.dump(current_burger_king_patrons, file)
+    with open(bkfilename, 'w+') as file:
+        json.dump(current_burger_king_patrons, file)
 
 async def go_to_burger_king(playerName, channel):
     if (playerName in current_burger_king_patrons):
@@ -53,6 +53,7 @@ async def go_to_burger_king(playerName, channel):
     else:
         current_burger_king_patrons.append(playerName)
         await channel.send(f"{playerName} walks to Burger King..." )
+    save_patrons_to_bk()
 
 async def leave_burger_king(playerName, channel):
     if (playerName in current_burger_king_patrons):
