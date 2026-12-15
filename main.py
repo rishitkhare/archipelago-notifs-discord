@@ -27,7 +27,7 @@ async def fire_notif_msgs(for_values, allow_unregistered=True):
         # check for any matching notifications
         existingNotif = None
         for notification in current_notifications:
-            if(notification.itemName == update['Item'].lower() and notification.playerName == update['Receiver'].lower()):
+            if(notification.itemName.lower() == update['Item'].lower() and notification.playerName.lower() == update['Receiver'].lower()):
                 existingNotif = notification
 
                 # grab a list of every ping
@@ -132,7 +132,7 @@ async def on_message(message):
                 print("help msg")
                 await send_usage_help_msg(message.channel)
 
-    if client.user.mentioned_in(message):
+    if client.user.mentioned_in(message) and message.type != discord.MessageType.reply:
         if not updates_channel:
             updates_channel = message.channel
 
