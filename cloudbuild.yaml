@@ -29,7 +29,7 @@ steps:
           --name argobot \
           --env-file /home/kharerishit/.env \
           --restart unless-stopped \
-          --mount type=bind,source=home/kharerishit/appdata,target=/app/data \
+          --mount type=bind,source=/home/kharerishit/appdata,target=/app/data \
           us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/argobot:latest"
 images:
 - 'us-central1-docker.pkg.dev/$PROJECT_ID/cloud-run-source-deploy/argobot:latest'
