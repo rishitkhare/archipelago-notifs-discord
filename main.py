@@ -113,27 +113,38 @@ async def on_message(message):
 
     # parses the user message for a command
     if message.content.startswith("!argo") and updates_channel and message.channel == updates_channel:
-            args = shlex.split(message.content[1:])
-            argsLen = len(args)
-            print(args)
+        SMART_QUOTES = str.maketrans(
+            {
+                "\u201c": '"',  # “
+                "\u201d": '"',  # ”
+                "\u2018": "'",  # ‘
+                "\u2019": "'",  # ’
+            }
+        )
 
-            # parses command type
-            if argsLen >= 2:
-                if args[1].lower() == "notify":
-                    print("notify msg")
-                    await parse_notif_msg(message, args, argsLen)
-                elif "bk" in args[1].lower():
-                    print("bk msg")
-                    await parse_bk_msg(message, args, argsLen)
-                elif args[1].lower() == "stats":
-                    print("stats msg")
-                    await parse_stats_msg(message, args, argsLen)
-                else:
-                    print("help msg")
-                    await send_usage_help_msg(message.channel)
+        sanitized_content = message.content.translate(SMART_QUOTES)
+
+        args = shlex.split(sanitized_content[1:])
+        argsLen = len(args)
+        print(args)
+
+        # parses command type
+        if argsLen >= 2:
+            if args[1].lower() == "notify":
+                print("notify msg")
+                await parse_notif_msg(message, args, argsLen)
+            elif "bk" in args[1].lower():
+                print("bk msg")
+                await parse_bk_msg(message, args, argsLen)
+            elif args[1].lower() == "stats":
+                print("stats msg")
+                await parse_stats_msg(message, args, argsLen)
             else:
                 print("help msg")
                 await send_usage_help_msg(message.channel)
+        else:
+            print("help msg")
+            await send_usage_help_msg(message.channel)
 
     if client.user.mentioned_in(message) and message.type != discord.MessageType.reply:
         if not updates_channel:
