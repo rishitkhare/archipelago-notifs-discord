@@ -8,11 +8,14 @@ import json
 import os
 from datetime import datetime, timezone
 
+current_notifications = None
+
 filename = "saved_notifs.json"
-current_notifications = []
 
 Notification = namedtuple('Notification', ['userIDs', 'usernames', 'itemName', "playerName"])
 
+
+# returns a list from the file
 def load_notifs_from_file():
     global current_notifications
 
@@ -20,12 +23,14 @@ def load_notifs_from_file():
         with open(filename, 'r') as file:
             data = json.load(file)
 
-        current_notifications = [
+        return [
             Notification(*entry)
             for entry in data
         ]
     else:
-        current_notifications = []
+        return []
+
+current_notifications = load_notifs_from_file()
 
 def save_notifs_to_file():
     file = open(filename, 'w+')

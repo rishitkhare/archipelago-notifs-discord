@@ -23,7 +23,6 @@ client = discord.Client(intents=intents)
 # If allow_unregistered is False, then mute any notifications that don't ping a specific user.
 async def fire_notif_msgs(for_values, allow_unregistered=True):
     for update in for_values:
-
         # check for any matching notifications
         existingNotif = None
         for notification in current_notifications:
@@ -33,8 +32,6 @@ async def fire_notif_msgs(for_values, allow_unregistered=True):
                 # grab a list of every ping
                 pinglist = ""
                 for i in range(len(notification.usernames)):
-                    await remove_notification(None, notification.itemName, notification.playerName, uname=notification.usernames[i], uid=notification.userIDs[i])
-
                     if i != 0:
                         pinglist += ", "
 
@@ -46,6 +43,10 @@ async def fire_notif_msgs(for_values, allow_unregistered=True):
 
                 await updates_channel.send(msg_content)
 
+                # now that the notif has been sent, we can remove it from the notif list
+                for i in range(len(notification.usernames)):
+                    await remove_notification(None, notification.itemName, notification.playerName, uname=notification.usernames[0], uid=notification.userIDs[0])
+
                 # if an important item has been found, the receiver can become a burger king leaver
                 if update['Receiver'] in current_burger_king_patrons:
                     current_burger_king_patrons.remove(update['Receiver'])
@@ -53,7 +54,6 @@ async def fire_notif_msgs(for_values, allow_unregistered=True):
                 break
 
         if existingNotif:
-            current_notifications.remove(existingNotif)
             save_notifs_to_file()
 
         elif allow_unregistered:
@@ -66,8 +66,6 @@ async def fire_notif_msgs(for_values, allow_unregistered=True):
 async def archipelago_updates():
     global recorded_actions
     global updates_channel
-    global current_notifications
-    global current_burger_king_patrons
 
     # if an updates channel has not been specified, skip over the routine for now.
     # This allows updates that were added before the channel was specified to stack up
@@ -174,6 +172,7 @@ def main():
 
         load_notifs_from_file()
         load_patrons_from_bk()
+
     except Exception as e:
         print("something went wrong: ", e)
         while(True):
