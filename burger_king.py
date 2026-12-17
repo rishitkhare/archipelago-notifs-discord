@@ -7,7 +7,7 @@ import os
 import numpy as np
 
 bkfilename = "patron_list.json"
-current_burger_king_patrons = []
+current_burger_king_patrons = None
 
 burger_king_messages = [
     "is waiting to order",
@@ -36,12 +36,13 @@ burger_king_messages = [
 burger_king_message_probs = [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.04, 0.04, 0.04, 0.04, 0.04, 0.02, 0.02, 0.02, 0.02, 0.02]
 
 def load_patrons_from_bk():
-    global current_burger_king_patrons
     if(os.path.isfile(bkfilename)):
         with open(bkfilename, 'r') as file:
-            current_burger_king_patrons = json.load(file)
+            return json.load(file)
     else:
-        current_burger_king_patrons = []
+        return []
+
+current_burger_king_patrons = load_patrons_from_bk()
 
 def save_patrons_to_bk():
     with open(bkfilename, 'w+') as file:

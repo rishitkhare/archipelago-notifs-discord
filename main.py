@@ -6,8 +6,8 @@ import shlex
 
 # custom module imports
 from archipelago_site import get_recent_archipelago_actions, check_for_new_archipelago_actions
-from notifications import remove_notification, parse_notif_msg, current_notifications, save_notifs_to_file, load_notifs_from_file, send_usage_help_msg
-from burger_king import parse_bk_msg, load_patrons_from_bk, current_burger_king_patrons
+from notifications import remove_notification, parse_notif_msg, current_notifications, save_notifs_to_file, send_usage_help_msg
+from burger_king import parse_bk_msg, current_burger_king_patrons, leave_burger_king
 from stats import parse_stats_msg
 from datetime import datetime, timezone
 
@@ -43,13 +43,14 @@ async def fire_notif_msgs(for_values, allow_unregistered=True):
 
                 await updates_channel.send(msg_content)
 
-                # now that the notif has been sent, we can remove it from the notif list
+                # now that the notif has been sent, we can consume the notification for all users.
                 for i in range(len(notification.usernames)):
                     await remove_notification(None, notification.itemName, notification.playerName, uname=notification.usernames[0], uid=notification.userIDs[0])
 
-                # if an important item has been found, the receiver can become a burger king leaver
-                if update['Receiver'] in current_burger_king_patrons:
-                    current_burger_king_patrons.remove(update['Receiver'])
+                # if an important item has been found, the recipient is automatically removed from the list of burger
+                # king
+                if update['Receiver'].lower() in current_burger_king_patrons:
+                    await leave_burger_king(update['Receiver'].lower(), updates_channel)
 
                 break
 
@@ -169,9 +170,6 @@ def main():
         load_dotenv()
 
         recorded_actions = get_recent_archipelago_actions()
-
-        load_notifs_from_file()
-        load_patrons_from_bk()
 
     except Exception as e:
         print("something went wrong: ", e)

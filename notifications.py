@@ -17,8 +17,6 @@ Notification = namedtuple('Notification', ['userIDs', 'usernames', 'itemName', "
 
 # returns a list from the file
 def load_notifs_from_file():
-    global current_notifications
-
     if(os.path.isfile(filename)):
         with open(filename, 'r') as file:
             data = json.load(file)
